@@ -1817,6 +1817,96 @@ html.motion [data-reveal] {
   margin: 0;
 }
 
+/* S13: Radar Docente (3 Barras Limpas Auto-Animadas · Zero Dashboard) */
+.th-radar-list {
+  display: grid;
+  gap: clamp(20px, 2.8vh, 30px);
+  margin-top: clamp(8px, 1.5vh, 18px);
+}
+
+.th-radar-row {
+  display: grid;
+  gap: 10px;
+  padding-top: clamp(14px, 2vh, 20px);
+  border-top: 1px solid var(--line-dark);
+}
+
+.th-radar-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 20px;
+}
+
+.th-radar-name {
+  font: 700 clamp(1.05rem, 1.75vw, 1.48rem)/1.2 var(--font-display);
+  letter-spacing: -0.02em;
+  color: var(--th-bone);
+}
+
+.th-radar-name b {
+  font: 700 0.85em/1 var(--font-mono);
+  color: var(--th-muted-dark);
+  margin-right: 10px;
+}
+
+.th-radar-pct {
+  font: 700 clamp(1.35rem, 2.5vw, 2.1rem)/1 var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.th-radar-pct.is-err { color: var(--th-error); }
+.th-radar-pct.is-gold { color: var(--th-gold); }
+.th-radar-pct.is-ok { color: var(--th-success); }
+
+.th-radar-track {
+  position: relative;
+  width: 100%;
+  height: 8px;
+  background: rgba(240, 237, 230, 0.10);
+  overflow: hidden;
+}
+
+.th-radar-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  transform-origin: left center;
+  will-change: transform;
+}
+
+.th-radar-fill.is-err { background: var(--th-error); }
+.th-radar-fill.is-gold { background: var(--th-gold); }
+.th-radar-fill.is-ok { background: var(--th-success); }
+
+.th-radar-tag {
+  font: 600 0.72rem/1.35 var(--font-mono);
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--th-muted-dark);
+}
+
+.th-radar-foot {
+  margin-top: clamp(8px, 1.4vh, 14px);
+  padding-left: 16px;
+  border-left: 3px solid var(--th-gold);
+  font: 600 clamp(0.9rem, 1.25vw, 1.12rem)/1.4 var(--font-display);
+  color: var(--th-bone);
+}
+
+/* Tela Preta de Palco (Tecla B ou .) */
+.th-blackout {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  background: #000000;
+  pointer-events: none;
+}
+
+.th-blackout[hidden] {
+  display: none;
+}
+
 @media print {
   * {
     -webkit-print-color-adjust: exact !important;
@@ -1834,7 +1924,8 @@ html.motion [data-reveal] {
   .th-wipe,
   .th-curtain,
   .th-transition-stage,
-  .th-menu {
+  .th-menu,
+  .th-blackout {
     display: none !important;
   }
   .deck-stage {
@@ -1886,19 +1977,23 @@ html.motion [data-reveal] {
   .s4-cad-wrap .cad-draw {
     stroke-dashoffset: 0 !important;
   }
+  .th-radar-fill {
+    transform: scaleX(1) !important;
+  }
 }
 
   </style>
 </head>
 <body data-hdr-theme="black" class="hide-brand">
 
+<div class="th-blackout" id="thBlackout" hidden aria-hidden="true"></div>
 <div class="th-hdr-progress" aria-hidden="true"><span data-progress></span></div>
 
 <header class="th-hdr" data-hdr>
   <a href="#s0" class="th-hdr-brand" data-thloop-mark="twinChamberAuto" aria-label="ThLoop inicio"></a>
   <div class="th-hdr-utils">
     <span class="th-timer" id="thTimer" aria-live="off" hidden>10:00</span>
-    <span class="th-hdr-meta" id="slideCounter">01 / 18</span>
+    <span class="th-hdr-meta" id="slideCounter">01 / 19</span>
     <button class="th-hdr-btn" type="button" aria-expanded="false" aria-controls="thIndexMenu" data-menu-btn>Índice [M]</button>
   </div>
 </header>
@@ -2278,8 +2373,46 @@ html.motion [data-reveal] {
     </div>
   </section>
 
-  <!-- S13: Big Number 01 — 34 / 34 pytest -->
-  <section class="slide" id="s13" data-theme="black" data-act="4" data-transition="monolith-flood" data-title="Evidência de Engenharia · 34 / 34 Testes">
+  <!-- S13: Radar Docente — Visibilidade Antes da Prova (3 Barras Limpas Auto-Animadas) -->
+  <section class="slide" id="s13" data-theme="black" data-act="3" data-transition="chicane-wipe-y" data-title="Radar Docente · Visibilidade Antes da Prova">
+    <span class="th-slash" aria-hidden="true"></span>
+    <div class="slide-inner">
+      <div class="canvas-head">
+        <span class="eyebrow" data-reveal>04 · Protagonismo Docente · Radar da Turma (72h Antes da Prova)</span>
+        <h2 class="t-display" data-split-words>O professor entra em sala sabendo exatamente onde intervir.</h2>
+      </div>
+      <div class="th-radar-list">
+        <div class="th-radar-row" data-reveal>
+          <div class="th-radar-top">
+            <span class="th-radar-name"><b>01</b>Roteamento OSPF</span>
+            <span class="th-radar-pct is-err" data-radar-pct="68">68%</span>
+          </div>
+          <div class="th-radar-track"><div class="th-radar-fill is-err" data-radar-fill style="width:68%"></div></div>
+          <span class="th-radar-tag">Alta confiança + lacuna ativa · Revisar em sala antes da avaliação</span>
+        </div>
+        <div class="th-radar-row" data-reveal>
+          <div class="th-radar-top">
+            <span class="th-radar-name"><b>02</b>Semáforos e Exclusão Mútua</span>
+            <span class="th-radar-pct is-gold" data-radar-pct="52">52%</span>
+          </div>
+          <div class="th-radar-track"><div class="th-radar-fill is-gold" data-radar-fill style="width:52%"></div></div>
+          <span class="th-radar-tag">Remediação E-DAG em curso · Intervenção dirigida na ZDP</span>
+        </div>
+        <div class="th-radar-row" data-reveal>
+          <div class="th-radar-top">
+            <span class="th-radar-name"><b>03</b>Sub-redes e Máscaras CIDR</span>
+            <span class="th-radar-pct is-ok" data-radar-pct="89">89%</span>
+          </div>
+          <div class="th-radar-track"><div class="th-radar-fill is-ok" data-radar-fill style="width:89%"></div></div>
+          <span class="th-radar-tag">Domínio consolidado (BKT &gt; 0,85) · Seguir ementa sem retrabalho</span>
+        </div>
+      </div>
+      <p class="th-radar-foot" data-reveal>Protagonismo docente na condução — responsabilidade discente na resposta.</p>
+    </div>
+  </section>
+
+  <!-- S14: Big Number 01 — 34 / 34 pytest -->
+  <section class="slide" id="s14" data-theme="ink" data-act="4" data-transition="monolith-flood" data-title="Evidência de Engenharia · 34 / 34 Testes">
     <div class="s13-monolith" aria-hidden="true"></div>
     <span class="th-slash" aria-hidden="true"></span>
     <div class="slide-inner">
@@ -2292,8 +2425,8 @@ html.motion [data-reveal] {
     </div>
   </section>
 
-  <!-- S14: Big Number 02 — 92,6% Retencao -->
-  <section class="slide" id="s14" data-theme="bone" data-act="4" data-transition="chicane-wipe-x" data-title="Evidência Longitudinal · 92,6% Retenção">
+  <!-- S15: Big Number 02 — 92,6% Retencao -->
+  <section class="slide" id="s15" data-theme="bone" data-act="4" data-transition="chicane-wipe-x" data-title="Evidência Longitudinal · 92,6% Retenção">
     <span class="th-slash" aria-hidden="true"></span>
     <div class="slide-inner">
       <span class="eyebrow" data-reveal>Evidência 02 · Ciclo Piloto N = 48</span>
@@ -2317,8 +2450,8 @@ html.motion [data-reveal] {
     </div>
   </section>
 
-  <!-- S15: Big Number 03 — 100,0% Autoria -->
-  <section class="slide" id="s15" data-theme="ink" data-act="4" data-transition="monolith-flood" data-title="Autoria Validada · 100,0% (0% Plágio)">
+  <!-- S16: Big Number 03 — 100,0% Autoria -->
+  <section class="slide" id="s16" data-theme="ink" data-act="4" data-transition="monolith-flood" data-title="Autoria Validada · 100,0% (0% Plágio)">
     <div class="s15-watermark" data-thloop-mark="chicaneMotif" aria-hidden="true"></div>
     <span class="th-slash" aria-hidden="true"></span>
     <div class="slide-inner">
@@ -2328,8 +2461,8 @@ html.motion [data-reveal] {
     </div>
   </section>
 
-  <!-- S16: Escala Institucional UniMAX (Loop Dial Auto-Sweep) -->
-  <section class="slide" id="s16" data-theme="chassis" data-act="5" data-transition="bevel-iris" data-title="Escala Institucional · 4 Escolas UniMAX">
+  <!-- S17: Escala Institucional UniMAX (Loop Dial Auto-Sweep) -->
+  <section class="slide" id="s17" data-theme="chassis" data-act="5" data-transition="bevel-iris" data-title="Escala Institucional · 4 Escolas UniMAX">
     <span class="th-slash" aria-hidden="true"></span>
     <div class="slide-inner th-dial-grid" data-ciclo>
       <div class="th-dial-left">
@@ -2376,8 +2509,8 @@ html.motion [data-reveal] {
     </div>
   </section>
 
-  <!-- S17: Manifesto Riscado & Encerramento -->
-  <section class="slide" id="s17" data-theme="black" data-act="5" data-transition="chamber-curtain" data-title="A resposta volta a ser do estudante." data-hide-brand>
+  <!-- S18: Manifesto Riscado & Encerramento -->
+  <section class="slide" id="s18" data-theme="black" data-act="5" data-transition="chamber-curtain" data-title="A resposta volta a ser do estudante." data-hide-brand>
     <canvas class="wave-bg" id="waveFinaleCanvas" aria-hidden="true"></canvas>
     <span class="th-slash" aria-hidden="true"></span>
     <div class="slide-inner s17-layout">
@@ -3787,7 +3920,7 @@ function bootDeck() {
     if (slide.id === "s5") edagOverview?.stop();
     if (slide.id === "s6") edagOspf?.stop();
     if (slide.id === "s7") edagSaude?.stop();
-    if (slide.id === "s17") waveFinale?.stop();
+    if (slide.id === "s18") waveFinale?.stop();
   }
 
   function animateCounter(el, fromVal, toVal, duration, formatter) {
@@ -3830,7 +3963,10 @@ function bootDeck() {
         const stEl = document.getElementById("s10Strike");
         if (stEl) stEl.style.setProperty("--strike", "1");
       }
-      if (slide.id === "s16") dialAuto?.settlePrint();
+      if (slide.id === "s13") {
+        slide.querySelectorAll("[data-radar-fill]").forEach((bar) => { bar.style.transform = "scaleX(1)"; });
+      }
+      if (slide.id === "s17") dialAuto?.settlePrint();
       return;
     }
 
@@ -3933,21 +4069,35 @@ function bootDeck() {
         break;
       }
       case "s13": {
+        const bars = [...slide.querySelectorAll("[data-radar-fill]")];
+        const pcts = [...slide.querySelectorAll("[data-radar-pct]")];
+        if (bars.length) {
+          tl.fromTo(bars, { scaleX: 0 }, {
+            scaleX: 1, duration: 0.96, stagger: 0.16, ease: "expo.out"
+          }, 0.20);
+        }
+        pcts.forEach((el, idx) => {
+          const target = parseInt(el.dataset.radarPct || "0", 10);
+          tl.call(() => animateCounter(el, 0, target, 0.92, (v) => `${Math.round(v)}%`), null, 0.20 + idx * 0.16);
+        });
+        break;
+      }
+      case "s14": {
         const mono = slide.querySelector(".s13-monolith");
         if (mono) tl.fromTo(mono, { opacity: 0, scale: 0.94 }, { opacity: 0.45, scale: 1, duration: 0.84, ease: "expo.out" }, 0.08);
         animateCounter(document.getElementById("pytestCounter"), 0, 34, 1.05, (v) => String(Math.round(v)).padStart(2, "0"));
         break;
       }
-      case "s14":
+      case "s15":
         animateCounter(document.getElementById("retentionCounter"), 51.4, 92.6, 1.15, (v) => `${v.toFixed(1).replace(".", ",")}%`);
         break;
-      case "s15":
+      case "s16":
         animateCounter(document.getElementById("authorshipCounter"), 87.5, 100.0, 1.15, (v) => `${v.toFixed(1).replace(".", ",")}%`);
         break;
-      case "s16":
+      case "s17":
         dialAuto?.play();
         break;
-      case "s17": {
+      case "s18": {
         waveFinale?.start();
         const lines = [...slide.querySelectorAll(".s17-strike-line")];
         const verdict = document.getElementById("s17Verdict");
@@ -4304,6 +4454,12 @@ function bootDeck() {
     if (ret) ret.textContent = "92,6%";
     const aut = document.getElementById("authorshipCounter");
     if (aut) aut.textContent = "100,0%";
+    document.querySelectorAll("[data-radar-fill]").forEach((bar) => {
+      bar.style.transform = "scaleX(1)";
+    });
+    document.querySelectorAll("[data-radar-pct]").forEach((el) => {
+      el.textContent = `${el.dataset.radarPct || "0"}%`;
+    });
     document.querySelectorAll(".cad-draw").forEach((p) => {
       p.setAttribute("pathLength", "1");
       p.style.strokeDashoffset = "0";
@@ -4311,8 +4467,14 @@ function bootDeck() {
   }
   window.addEventListener("beforeprint", settleAllForPrint);
 
-  // Stage Timer
+  // Stage Timer + Tela Preta de Palco (Tecla B / .)
   const stageTimer = createStageTimer();
+  const blackoutEl = document.getElementById("thBlackout");
+  let blackoutOn = false;
+  function toggleBlackout(force) {
+    blackoutOn = typeof force === "boolean" ? force : !blackoutOn;
+    if (blackoutEl) blackoutEl.hidden = !blackoutOn;
+  }
 
   // Controles de Indice
   menuBtn?.addEventListener("click", () => toggleMenu());
@@ -4337,12 +4499,23 @@ function bootDeck() {
     if (e.metaKey || e.ctrlKey || e.altKey) return;
     if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName)) return;
 
+    if (e.key === "Escape" && blackoutOn) {
+      e.preventDefault();
+      toggleBlackout(false);
+      return;
+    }
     if (e.key === "Escape" && menuOpen) {
       e.preventDefault();
       toggleMenu(false);
       menuBtn?.focus();
       return;
     }
+    if (e.key.toLowerCase() === "b" || e.key === ".") {
+      e.preventDefault();
+      toggleBlackout();
+      return;
+    }
+    if (blackoutOn) return;
     if (e.key.toLowerCase() === "m") {
       e.preventDefault();
       toggleMenu();
